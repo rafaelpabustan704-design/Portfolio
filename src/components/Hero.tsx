@@ -36,8 +36,8 @@ export default function Hero() {
       <CrossLines className="bottom-[20%] left-[8%] opacity-50" />
       <CornerBracket className="top-6 left-6 sm:top-10 sm:left-10" />
       <CornerBracketEnd className="bottom-6 right-6 sm:bottom-10 sm:right-10" />
-      <HorizontalPulse className="top-[calc(33.33%-20px)] left-0 right-0" />
-      <HorizontalPulse className="bottom-1/3 left-0 right-0" />
+      <HorizontalPulse className="top-[20%] left-0 right-0" />
+      <HorizontalPulse className="bottom-[18%] left-0 right-0" />
       <CircuitDot className="top-[18%] left-[25%]" />
       <CircuitDot className="bottom-[25%] right-[20%]" />
       <CircuitDot className="top-[60%] left-[12%]" />

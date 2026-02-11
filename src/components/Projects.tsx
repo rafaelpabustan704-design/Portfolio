@@ -58,112 +58,120 @@ const projects: Project[] = [
 function ProjectCard({ project, index, animate }: { project: Project; index: number; animate: boolean }) {
   return (
     <div
-      className={`glow-card group relative flex flex-col rounded-2xl overflow-hidden
+      className={`glow-card group relative rounded-2xl overflow-hidden
         border border-slate-200/60 dark:border-dark-border
         bg-white/70 dark:bg-white/[0.03] backdrop-blur-md
         hover:border-accent/40 dark:hover:border-neon/40
         hover:shadow-2xl hover:shadow-accent/10 dark:hover:shadow-[0_0_50px_rgba(57,255,20,0.08)]
-        transition-all duration-500 hover:-translate-y-2
+        transition-all duration-500 hover:-translate-y-1
         ${animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
       style={{ transitionDelay: `${200 + index * 150}ms` }}
     >
       {/* Top accent line */}
       <div className="h-[2px] bg-gradient-to-r from-transparent via-accent dark:via-neon to-transparent" />
 
-      <div className="p-7 flex flex-col flex-1">
-        {/* Title */}
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-5
-          group-hover:text-accent dark:group-hover:text-neon transition-colors duration-300">
-          {project.title}
-        </h3>
+      <div className="p-6 sm:p-7 flex flex-col lg:flex-row lg:gap-8">
+        {/* Left side: Title + Problem/Solution/Impact */}
+        <div className="flex-1 min-w-0">
+          <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4
+            group-hover:text-accent dark:group-hover:text-neon transition-colors duration-300">
+            {project.title}
+          </h3>
 
-        {/* Problem → Solution → Impact */}
-        <div className="space-y-3 mb-6">
-          <div className="flex gap-3">
-            <span className="shrink-0 mt-0.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded
-              bg-red-50 dark:bg-red-500/10 text-red-500 dark:text-red-400 border border-red-200/50 dark:border-red-500/20">
-              Problem
-            </span>
-            <p className="text-sm text-slate-500 dark:text-gray-500 leading-relaxed">{project.problem}</p>
-          </div>
-          <div className="flex gap-3">
-            <span className="shrink-0 mt-0.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded
-              bg-accent-subtle dark:bg-neon-subtle text-accent dark:text-neon border border-accent/20 dark:border-neon/20">
-              Solution
-            </span>
-            <p className="text-sm text-slate-500 dark:text-gray-500 leading-relaxed">{project.solution}</p>
-          </div>
-          <div className="flex gap-3">
-            <span className="shrink-0 mt-0.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded
-              bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-500/20">
-              Impact
-            </span>
-            <p className="text-sm text-slate-500 dark:text-gray-500 leading-relaxed">{project.impact}</p>
-          </div>
-        </div>
-
-        {/* Key features */}
-        <div className="grid grid-cols-2 gap-2.5 mb-6">
-          {project.features.map(({ icon: Icon, text }) => (
-            <div
-              key={text}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg
-                bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-dark-border
-                group-hover:border-accent/20 dark:group-hover:border-neon/20 transition-colors"
-            >
-              <Icon size={14} className="shrink-0 text-accent dark:text-neon" />
-              <span className="text-xs font-medium text-slate-600 dark:text-gray-400">{text}</span>
+          {/* Problem → Solution → Impact */}
+          <div className="space-y-3 mb-5 lg:mb-0">
+            <div className="flex gap-3">
+              <span className="shrink-0 mt-0.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded
+                bg-red-50 dark:bg-red-500/10 text-red-500 dark:text-red-400 border border-red-200/50 dark:border-red-500/20">
+                Problem
+              </span>
+              <p className="text-sm text-slate-500 dark:text-gray-500 leading-relaxed">{project.problem}</p>
             </div>
-          ))}
+            <div className="flex gap-3">
+              <span className="shrink-0 mt-0.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded
+                bg-accent-subtle dark:bg-neon-subtle text-accent dark:text-neon border border-accent/20 dark:border-neon/20">
+                Solution
+              </span>
+              <p className="text-sm text-slate-500 dark:text-gray-500 leading-relaxed">{project.solution}</p>
+            </div>
+            <div className="flex gap-3">
+              <span className="shrink-0 mt-0.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded
+                bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-500/20">
+                Impact
+              </span>
+              <p className="text-sm text-slate-500 dark:text-gray-500 leading-relaxed">{project.impact}</p>
+            </div>
+          </div>
         </div>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mt-auto mb-5">
-          {project.tags.map(tag => (
-            <span
-              key={tag}
-              className="px-2.5 py-1 text-[11px] font-mono font-medium rounded-md
-                bg-slate-100 dark:bg-dark-bg text-slate-500 dark:text-gray-500
-                border border-slate-200/50 dark:border-dark-border"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        {/* Vertical divider (desktop only) */}
+        <div className="hidden lg:block w-px bg-gradient-to-b from-transparent via-slate-200 dark:via-dark-border to-transparent shrink-0" />
 
-        {/* Action buttons */}
-        <div className="flex gap-3 pt-4 border-t border-slate-100 dark:border-dark-border">
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold
-                bg-accent dark:bg-neon text-white dark:text-black
-                hover:shadow-[0_0_15px_rgba(5,150,105,0.3)] dark:hover:shadow-[0_0_15px_rgba(57,255,20,0.3)]
-                transition-all duration-300"
-            >
-              <ExternalLink size={13} /> View Demo
-            </a>
-          )}
-          {project.code && (
-            <a
-              href={project.code}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold
-                border border-slate-200 dark:border-dark-border text-slate-600 dark:text-gray-400
-                hover:border-accent dark:hover:border-neon hover:text-accent dark:hover:text-neon
-                transition-all duration-300"
-            >
-              <Github size={13} /> View Code
-            </a>
-          )}
-          {!project.demo && !project.code && (
-            <span className="text-xs text-slate-400 dark:text-gray-600 italic">
-              Private / Academic project
-            </span>
-          )}
+        {/* Right side: Features + Tags + Buttons */}
+        <div className="lg:w-[280px] shrink-0 flex flex-col">
+          {/* Key features */}
+          <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 mb-5">
+            {project.features.map(({ icon: Icon, text }) => (
+              <div
+                key={text}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg
+                  bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-dark-border
+                  group-hover:border-accent/20 dark:group-hover:border-neon/20 transition-colors"
+              >
+                <Icon size={14} className="shrink-0 text-accent dark:text-neon" />
+                <span className="text-xs font-medium text-slate-600 dark:text-gray-400">{text}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mb-5">
+            {project.tags.map(tag => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 text-[11px] font-mono font-medium rounded-md
+                  bg-slate-100 dark:bg-dark-bg text-slate-500 dark:text-gray-500
+                  border border-slate-200/50 dark:border-dark-border"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Action buttons */}
+          <div className="flex gap-3 pt-4 mt-auto border-t border-slate-100 dark:border-dark-border">
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold
+                  bg-accent dark:bg-neon text-white dark:text-black
+                  hover:shadow-[0_0_15px_rgba(5,150,105,0.3)] dark:hover:shadow-[0_0_15px_rgba(57,255,20,0.3)]
+                  transition-all duration-300"
+              >
+                <ExternalLink size={13} /> View Demo
+              </a>
+            )}
+            {project.code && (
+              <a
+                href={project.code}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold
+                  border border-slate-200 dark:border-dark-border text-slate-600 dark:text-gray-400
+                  hover:border-accent dark:hover:border-neon hover:text-accent dark:hover:text-neon
+                  transition-all duration-300"
+              >
+                <Github size={13} /> View Code
+              </a>
+            )}
+            {!project.demo && !project.code && (
+              <span className="text-xs text-slate-400 dark:text-gray-600 italic">
+                Private / Academic project
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -203,7 +211,7 @@ export default function Projects() {
         </div>
 
         {/* Grid */}
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6">
           {projects.map((project, i) => (
             <ProjectCard key={project.title} project={project} index={i} animate={isInView} />
           ))}
