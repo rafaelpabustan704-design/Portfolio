@@ -38,7 +38,7 @@ export default function Contact() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <div className={`text-center mb-16 transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className="inline-block px-4 py-1.5 mb-4 text-xs font-semibold tracking-widest uppercase rounded-full
+          <span className="block w-fit mx-auto px-4 py-1.5 mb-4 text-xs font-semibold tracking-widest uppercase rounded-full
             bg-accent-subtle dark:bg-neon-subtle text-accent dark:text-neon border border-accent/20 dark:border-neon/20">
             Contact
           </span>
