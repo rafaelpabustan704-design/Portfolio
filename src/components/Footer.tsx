@@ -1,9 +1,10 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Mail, Briefcase } from 'lucide-react';
+import { socialLinks } from '../data/socialLinks';
 
 const socials = [
-  { icon: Github, href: 'https://github.com', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:rafaelpabustan704@gmail.com', label: 'Email' },
+  { icon: Github, href: socialLinks.github, label: 'GitHub' },
+  { icon: Briefcase, href: socialLinks.jobstreet, label: 'JobStreet' },
+  { icon: Mail, href: socialLinks.email, label: 'Email' },
 ];
 
 export default function Footer() {

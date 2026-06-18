@@ -4,7 +4,7 @@ import { CrossLines, DiagonalAccent, HorizontalPulse } from './DecoLines';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'rafaelpabustan704@gmail.com', href: 'mailto:rafaelpabustan704@gmail.com' },
-  { icon: Phone, label: 'Phone', value: '+63 908 373 4426', href: 'tel:+639083734426' },
+  { icon: Phone, label: 'Phone', value: '+63 968 647 1759', href: 'tel:+639686471759' },
   { icon: MapPin, label: 'Location', value: 'Philippines', href: '#' },
 ];
 

@@ -9,7 +9,7 @@ const skills = [
   'MySQL',
   'REST API',
   'Tailwind CSS',
-  'MongoDB',
+  'phpMyAdmin',
   'Express.js',
   'React.js',
   'Node.js',

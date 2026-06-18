@@ -1,6 +1,7 @@
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Github, Mail, Briefcase } from 'lucide-react';
 import TypeWriter from './TypeWriter';
 import { DiagonalAccent, CrossLines, CornerBracket, CornerBracketEnd, HorizontalPulse } from './DecoLines';
+import { socialLinks } from '../data/socialLinks';
 
 export default function Hero() {
   return (
@@ -73,7 +74,7 @@ export default function Hero() {
           style={{ animationDelay: '0.1s' }}
         >
           <TypeWriter
-            words={['Web Developer', 'Frontend Developer', 'I build secure backend systems and automation-driven solutions.', 'Problem Solver']}
+            words={['Web Developer', 'Frontend Developer', 'I build clean, responsive, and user-friendly web experiences.', 'Problem Solver']}
             typeSpeed={80}
             deleteSpeed={50}
             pauseDuration={2000}
@@ -85,7 +86,7 @@ export default function Hero() {
           className="animate-slide-up mt-4 text-sm sm:text-base md:text-lg font-medium text-accent/80 dark:text-neon/70 max-w-xl mx-auto italic px-2"
           style={{ animationDelay: '0.15s' }}
         >
-          "Backend Developer focused on building secure, scalable systems and automation-driven solutions."
+          "Frontend Developer focused on building clean, responsive, and user-friendly web experiences."
         </p>
 
         <p
@@ -133,9 +134,9 @@ export default function Hero() {
           style={{ animationDelay: '0.5s' }}
         >
           {[
-            { icon: Github, href: 'https://github.com', label: 'GitHub' },
-            { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-            { icon: Mail, href: 'mailto:rafaelpabustan704@gmail.com', label: 'Email' },
+            { icon: Github, href: socialLinks.github, label: 'GitHub' },
+            { icon: Briefcase, href: socialLinks.jobstreet, label: 'JobStreet' },
+            { icon: Mail, href: socialLinks.email, label: 'Email' },
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}

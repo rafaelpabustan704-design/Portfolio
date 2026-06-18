@@ -56,20 +56,21 @@ export default function About() {
           {/* Text side */}
           <div className={`transition-all duration-700 delay-200 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-base sm:text-lg text-slate-600 dark:text-gray-400 leading-relaxed mb-4 sm:mb-6">
-              I'm a web developer with a strong foundation in both front-end and back-end development.
-              I focus on writing clean, maintainable code and building websites that not only look great
-              but also perform efficiently.
+              I am a recent BS Information Systems graduate with hands-on experience in front-end web
+              development gained through my internship. During my OJT, I worked on developing and improving
+              user interfaces, ensuring responsive designs, and creating user-friendly web experiences.
             </p>
             <p className="text-base sm:text-lg text-slate-600 dark:text-gray-400 leading-relaxed mb-4 sm:mb-6">
-              I have solid experience working with HTML, CSS, JavaScript, PHP, and MySQL, which have
-              helped me build dynamic and responsive web applications. I'm currently expanding my skill
-              set by learning Tailwind CSS and the MERN stack (MongoDB, Express.js, React.js, and Node.js).
-              I'm also exploring n8n as a beginner to develop my skills in workflow automation and system
-              integrations.
+              I have a solid foundation in HTML, CSS, JavaScript, PHP, and MySQL, which has helped me
+              understand both the front-end and back-end aspects of web development. While my primary
+              experience is in front-end development, I am continuously expanding my knowledge by learning
+              Tailwind CSS and the MERN Stack (MongoDB, Express.js, React.js, and Node.js).
             </p>
             <p className="text-base sm:text-lg text-slate-600 dark:text-gray-400 leading-relaxed">
-              When I'm not coding, I'm exploring new tools, keeping up with the latest web technologies,
-              and working on personal projects to continuously improve my skills.
+              As an aspiring web developer, I am passionate about creating clean, responsive, and functional
+              websites. I enjoy learning new technologies, exploring modern development practices, and working
+              on personal projects to strengthen my skills. I am eager to grow professionally, contribute to
+              meaningful projects, and gain more experience in the web development industry.
             </p>
           </div>
 
